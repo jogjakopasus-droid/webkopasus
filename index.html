@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KOPASUS — Komunitas Ojol Pasukan Kristus Yogyakarta</title>
+  <style>
+    :root {
+      --bg-dark: #090d16;        /* Hitam kebiruan (background utama) */
+      --bg-card: #111927;        /* Card gelap */
+      --navy: #145374;           /* Biru tua dari bingkai logo */
+      --sky: #8ecae6;            /* Biru muda dari latar logo */
+      --text: #eef6fb;           /* Teks utama */
+      --muted: #a6bccb;          /* Teks sekunder */
+      --accent-red: #d62828;     /* Aksen dari logo */
+      --accent-green: #2a9d8f;   /* Aksen dari logo */
+      --accent-gold: #f4a261;    /* Aksen dari logo */
+      --border: rgba(142, 202, 230, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--sky); text-decoration: none; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1040px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand img { width: 42px; height: 42px; object-fit: contain; border-radius: 6px; }
+    .brand small { display: block; color: var(--sky); font-weight: 500; font-size: 12px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
+    .nav-links a:hover { color: #fff; }
+
+    /* Layout */
+    .container { max-width: 1040px; margin: 0 auto; padding: 28px 16px; }
+    section { padding: 28px 0; border-bottom: 1px solid var(--border); }
+    h1 { font-size: clamp(26px, 5vw, 40px); line-height: 1.2; margin-bottom: 12px; }
+    h2 { font-size: 24px; margin-bottom: 14px; color: var(--sky); }
+    h3 { font-size: 17px; margin-bottom: 6px; }
+    p.muted { color: var(--muted); }
+
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 24px; align-items: center;
+      padding: 36px 0;
+    }
+    .badge {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: rgba(20, 83, 116, 0.45); border: 1px solid var(--border);
+      color: var(--sky); font-size: 13px; margin-bottom: 12px;
+    }
+    .hero-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; text-align: center;
+    }
+    .hero-card img { width: 170px; max-width: 100%; height: auto; margin-bottom: 10px; }
+
+    /* Buttons */
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 18px; border-radius: 10px; font-weight: 600; font-size: 15px;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary { background: var(--navy); color: #fff; border-color: var(--sky); }
+    .btn-emergency { background: var(--accent-red); color: #fff; }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--border); }
+
+    /* Grid & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+
+    /* Accordion (SOP & AD/ART) */
+    details {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 10px;
+    }
+    summary { cursor: pointer; font-weight: 600; color: var(--sky); }
+    details p, details ul { margin-top: 10px; color: var(--muted); padding-left: 18px; }
+
+    /* Embed Frame */
+    .embed-box {
+      background: var(--bg-card); border: 1px dashed var(--border);
+      border-radius: 14px; padding: 16px;
+    }
+    iframe { width: 100%; min-height: 360px; border: 0; border-radius: 10px; background: #0d1420; }
+
+    footer {
+      text-align: center; padding: 28px 16px; color: var(--muted); font-size: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <!-- Ganti src dengan path file logo Anda, misal: ./logo-kopasus.png -->
+        <img src="logo kopasus (1).PNG" alt="Logo KOPASUS" />
+        <div>
+          KOPASUS
+          <small>Komunitas Ojol Pasukan Kristus • Yogyakarta</small>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#sop">SOP & AD/ART</a>
+        <a href="#jadwal">Jadwal & Peta</a>
+        <a href="#doa">Pokok Doa</a>
+        <a href="#kas">Kas</a>
+        <a href="#daftar">Gabung</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- BERANDA -->
+    <section class="hero">
+      <div>
+        <span class="badge">Pelayanan & Persaudaraan di Jalan • Yogyakarta</span>
+        <h1>"Melayani dengan kasih, bekerja dengan hati, menjadi berkat setiap hari"</h1>
+        <p class="muted">
+          Wadah persekutuan, saling menguatkan, dan respons cepat bagi driver ojek online Kristiani
+          di wilayah DIY (Sleman, Kota Yogyakarta, Bantul, Kulon Progo, Gunungkidul).
+        </p>
+        <div class="actions">
+          <!-- Ganti nomor WA darurat ke format 628... -->
+          <a class="btn btn-emergency" href="https://wa.me/6280000000000?text=Halo%20Tim%20Darurat%20KOPASUS%20Jogja%2C%20butuh%20bantuan." target="_blank">
+            Darurat / Laka WA
+          </a>
+          <a class="btn btn-primary" href="#daftar">Daftar Anggota</a>
+          <a class="btn btn-outline" href="#doa">Kirim Pokok Doa</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="logo kopasus (1).PNG" alt="Lambang KOPASUS Yogyakarta" />
+        <p class="muted"><strong>Ayat Pegangan:</strong><br/>"Tolong-menolonglah menanggung bebanmu!" — Galatia 6:2</p>
+      </div>
+    </section>
+
+    <!-- TENTANG, VISI, MISI -->
+    <section id="tentang">
+      <h2>Tentang, Visi & Misi</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Visi</h3>
+          <p class="muted">Menjadi komunitas ojek online Kristen yang solid, profesional,dan penuh kasih; kehadirannya membawa rasa aman, nyaman, dan berkat bagi anggota, pelanggan, serta masyarakat.</p>
+        </div>
+        <div class="card">
+          <h3>Misi</h3>
+          <ul style="padding-left:18px; color:var(--muted);">
+			<li>Melayani dengan kasih — Kami melayani pelanggan dengan ramah, sabar, jujur, dan penuh perhatian.</li>
+			<li>Menjaga profesionalisme — Kami bekerja tepat waktu, aman, tertib, dan bertanggung jawab.</li>
+			<li>MMenumbuhkan persaudaraan — Kami saling mendukung, menguatkan, dan menghargai sesama anggota.</li>
+			<li>Menjadi berkat — Kami hadir bukan hanya untuk mencari nafkah, tetapi juga untuk memberi dampak baik melalui tindakan nyata.</li>
+            <li>Merawat iman dan karakter — Kami bertumbuh dalam iman, integritas, dan sikap saling mengasihi.</li>
+            <li>Mengutamakan keselamatan — Kami menjaga keselamatan diri, penumpang, dan pengguna jalan dalam setiap perjalanan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOP & AD/ART -->
+    <section id="sop">
+      <h2>SOP Lapangan & AD/ART</h2>
+      <details open>
+        <summary>SOP 1: Alur Darurat / Kecelakaan di Jalan</summary>
+        <ul>
+          <li>Pastikan keselamatan diri dan utamakan pertolongan medis/aparat terdekat.</li>
+          <li>Hubungi Kontak Darurat Korwil via tombol WA di atas, kirim lokasi (ShareLoc) & foto singkat.</li>
+          <li>Koordinator mencatat laporan untuk pendampingan dan verifikasi santunan.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>SOP 2: Pengajuan Santunan Sakit / Duka</summary>
+        <ul>
+          <li>Anggota berstatus <strong>Aktif</strong> (atau keluarga) melapor ke pengurus korwil maksimal 2x24 jam.</li>
+          <li>Lampirkan keterangan singkat/foto pendukung untuk dicatat Bendahara.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>AD/ART & Dokumen Resmi (Ganti Link Google Drive)</summary>
+        <p>
+          Salinan resmi AD/ART (mode lihat saja):
+          <a href="https://drive.google.com/" target="_blank">Buka Dokumen AD/ART KOPASUS</a>
+        </p>
+      </details>
+    </section>
+
+    <!-- JADWAL & PETA -->
+    <section id="jadwal">
+      <h2>Jadwal Ibadah/Kopdar & Peta Shelter</h2>
+      <div class="grid-2">
+        <div class="embed-box">
+          <h3>Google Calendar (Embed)</h3>
+          <p class="muted" style="margin-bottom:10px;">Tempel URL <em>embed</em> Google Calendar komunitas di bawah ini.</p>
+          <iframe src="about:blank" title="Jadwal KOPASUS"></iframe>
+        </div>
+        <div class="embed-box">
+          <h3>Google My Maps — Basecamp & Titik Aman Jogja</h3>
+          <p class="muted" style="margin-bottom:10px;">Tempel URL <em>embed</em> Google My Maps (Sleman, Kota, Bantul, dll.).</p>
+          <iframe src="about:blank" title="Peta Basecamp KOPASUS"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- POKOK DOA -->
+    <section id="doa">
+      <h2>Permohonan Pokok Doa</h2>
+      <div class="embed-box">
+        <p class="muted" style="margin-bottom:10px;">
+          Ganti <code>src</code> iframe di bawah dengan link <strong>Google Forms Pokok Doa</strong> (<em>embedded</em>).
+        </p>
+        <iframe src="about:blank" title="Form Pokok Doa"></iframe>
+      </div>
+    </section>
+
+    <!-- TRANSPARANSI KAS -->
+    <section id="kas">
+      <h2>Transparansi Kas & Donasi</h2>
+      <div class="card" style="margin-bottom:14px;">
+        <h3>Rekening Resmi Komunitas</h3>
+        <p class="muted">Bank: [GANTI BANK] • No. Rek: [GANTI NOMOR] • A.n: [GANTI NAMA PENGURUS/YAYASAN]</p>
+      </div>
+      <div class="embed-box">
+        <p class="muted" style="margin-bottom:10px;">
+          Tempel URL <em>embed</em> <strong>Looker Studio</strong> (dari tab <code>Dashboard_Kas</code>) di sini.
+        </p>
+        <iframe src="about:blank" title="Dashboard Kas KOPASUS"></iframe>
+      </div>
+    </section>
+
+    <!-- PENDAFTARAN -->
+    <section id="daftar">
+      <h2>Pendaftaran Anggota Baru</h2>
+      <div class="embed-box">
+        <p class="muted" style="margin-bottom:10px;">
+          Tempel URL <em>embed</em> <strong>Google Forms Pendaftaran</strong> (terhubung ke <code>DB_Anggota</code>).
+        </p>
+        <iframe src="about:blank" title="Form Pendaftaran KOPASUS"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    KOPASUS (Komunitas Ojol Pasukan Kristus) • Yogyakarta • Edit file <code>index.html</code> untuk memperbarui konten.
+  </footer>
+
+</body>
+</html>
